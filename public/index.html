@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework Coach</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="crest" aria-hidden="true">HC</div>
+        <h1>Homework Coach</h1>
+        <p class="tagline">I give hints, not answers — you find the answer yourself!</p>
+      </header>
+
+      <!-- Intake: type the problem, pick grade + subject, hit Submit -->
+      <section class="card intake">
+        <label class="field">
+          <span>Homework Problem</span>
+          <textarea
+            id="problem"
+            rows="4"
+            placeholder="Type or paste the problem here…"
+          ></textarea>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Grade</span>
+            <select id="grade">
+              <option value="K">Kindergarten</option>
+              <option value="1">1st</option>
+              <option value="2">2nd</option>
+              <option value="3">3rd</option>
+              <option value="4">4th</option>
+              <option value="5" selected>5th</option>
+              <option value="6">6th</option>
+              <option value="7">7th</option>
+              <option value="8">8th</option>
+              <option value="9">9th</option>
+              <option value="10">10th</option>
+              <option value="11">11th</option>
+              <option value="12">12th</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Subject</span>
+            <select id="subject">
+              <option value="Math" selected>Math</option>
+              <option value="Science">Science</option>
+              <option value="Reading / English">Reading / English</option>
+              <option value="Writing">Writing</option>
+              <option value="History / Social Studies">History / Social Studies</option>
+              <option value="Foreign Language">Foreign Language</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="intake-actions">
+          <button id="submitBtn" class="btn-primary">Submit</button>
+        </div>
+      </section>
+
+      <!-- Coaching module: hidden until the first Submit -->
+      <section id="coaching" class="card coaching hidden" aria-live="polite">
+        <h2 class="coaching-title">Homework Coaching</h2>
+        <p id="greeting" class="greeting"></p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="hint" role="tab">Here's a hint</button>
+          <button class="tab" data-tab="stuck" role="tab">I'm still stuck</button>
+          <button class="tab" data-tab="method" role="tab">Show me the method</button>
+        </div>
+
+        <div class="panels">
+          <div class="panel is-active" id="panel-hint" role="tabpanel"></div>
+          <div class="panel" id="panel-stuck" role="tabpanel"></div>
+          <div class="panel" id="panel-method" role="tabpanel"></div>
+        </div>
+
+        <div class="coaching-footer">
+          <button id="resetBtn" class="btn-ghost">↺ New problem</button>
+        </div>
+      </section>
+
+      <!-- Loading / error messages appear here -->
+      <div id="status" class="status" aria-live="polite"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

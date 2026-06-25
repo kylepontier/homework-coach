@@ -1,0 +1,13 @@
+{
+  "name": "homework-coach",
+  "version": "1.0.0",
+  "description": "An AI homework helper that coaches with hints instead of giving answers.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

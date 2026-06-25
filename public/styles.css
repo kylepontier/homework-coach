@@ -1,0 +1,337 @@
+/* styles.css — "varsity coach" look. Plain CSS, no framework, no web fonts.
+   Palette inspired by the University of Kansas: crimson, blue, and gold. */
+
+:root {
+  --ku-blue: #0051ba;
+  --ku-blue-dark: #003a85;
+  --ku-crimson: #e8000d;
+  --ku-crimson-dark: #b80009;
+  --ku-gold: #ffc72c;
+
+  --ink: #16223a;
+  --muted: #5c6b85;
+  --bg: #eef2f8;
+  --card: #ffffff;
+  --border: #d4ddec;
+  --radius: 14px;
+
+  /* A condensed, bold stack to evoke jersey / varsity lettering. */
+  --display: "Arial Narrow", "Helvetica Neue Condensed", "Impact", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  line-height: 1.55;
+  /* Subtle field-stripe background behind the page. */
+  background: var(--bg);
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 81, 186, 0.06),
+    rgba(0, 81, 186, 0) 220px
+  );
+}
+
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 18px 70px;
+}
+
+/* --- Masthead / crest --------------------------------------------------- */
+
+.masthead {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--ku-blue);
+  color: #fff;
+  border: 4px solid var(--ku-gold);
+  box-shadow: 0 4px 12px rgba(0, 58, 133, 0.3);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ku-blue);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* --- Cards -------------------------------------------------------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 3px 14px rgba(22, 50, 110, 0.07);
+  margin-bottom: 22px;
+}
+
+/* A crimson "coach's clipboard" bar across the top of each card. */
+.card {
+  border-top: 5px solid var(--ku-crimson);
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field > span {
+  display: block;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ku-blue-dark);
+  margin-bottom: 6px;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: #fbfdff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+textarea:focus,
+select:focus {
+  border-color: var(--ku-blue);
+  box-shadow: 0 0 0 3px rgba(0, 81, 186, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+}
+
+.row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.intake-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: transform 0.05s ease, background 0.15s ease, color 0.15s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ku-crimson);
+  color: #fff;
+  padding: 12px 34px;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--ku-crimson-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+  padding: 9px 16px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ku-blue);
+  border-color: var(--ku-blue);
+}
+
+/* --- Coaching module ---------------------------------------------------- */
+
+.coaching-title {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ku-blue);
+}
+
+.greeting {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  background: rgba(0, 81, 186, 0.06);
+  border-left: 4px solid var(--ku-gold);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Tabs styled like file-folder / playbook tabs. */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 3px solid var(--ku-blue);
+}
+
+.tab {
+  background: #eef2f8;
+  color: var(--ku-blue-dark);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.tab:hover:not(.is-active) {
+  background: #e3eaf6;
+}
+
+.tab.is-active {
+  background: var(--ku-blue);
+  color: #fff;
+  border-color: var(--ku-blue);
+  position: relative;
+}
+
+/* Gold underline accent on the active tab. */
+.tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--ku-gold);
+}
+
+.panels {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+}
+
+.panel {
+  display: none;
+  padding: 18px 18px 20px;
+  white-space: pre-wrap;
+  min-height: 90px;
+}
+
+.panel.is-active {
+  display: block;
+  animation: fade 0.18s ease;
+}
+
+.coaching-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* --- Status (loading / error) ------------------------------------------ */
+
+.status {
+  text-align: center;
+  font-weight: 600;
+}
+
+.status.loading {
+  color: var(--ku-blue);
+}
+
+.status.error {
+  color: var(--ku-crimson-dark);
+  background: #fff2f2;
+  border: 1px solid #f3c9c9;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+/* --- Helpers ------------------------------------------------------------ */
+
+.hidden {
+  display: none;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Narrow screens: stack the grade/subject row. */
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .row .field {
+    margin-bottom: 0;
+  }
+  h1 {
+    font-size: 2.1rem;
+  }
+}
