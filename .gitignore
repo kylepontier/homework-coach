@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 
 # macOS Finder metadata (not part of the app)
 .DS_Store
+
+# Claude Code local tooling (preview/launch config — machine-specific)
+.claude/

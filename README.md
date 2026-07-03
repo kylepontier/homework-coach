@@ -84,6 +84,9 @@ You need [Node.js](https://nodejs.org/) version 18 or newer (`node --version` to
    - **Show me the method** — walks through the approach but still leaves the
      final step for the student.
 3. Click **New problem** to start over.
+4. Use the ☀️ / 🌙 button in the top-right corner to switch between light and dark
+   themes. Your choice is remembered, and until you pick one it follows your
+   computer's setting.
 
 ## Changing the model
 

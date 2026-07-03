@@ -4,13 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Homework Coach</title>
+    <!-- Set the theme BEFORE first paint so there's no flash of the wrong theme. -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme",
+          saved || (dark ? "dark" : "light")
+        );
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app">
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle light and dark theme"
+      >
+        🌙
+      </button>
+
       <header class="masthead">
-        <div class="crest" aria-hidden="true">HC</div>
-        <h1>Homework Coach</h1>
+        <h1><span class="masthead-icon" aria-hidden="true">📚</span>Homework Coach</h1>
         <p class="tagline">I give hints, not answers — you find the answer yourself!</p>
       </header>
 

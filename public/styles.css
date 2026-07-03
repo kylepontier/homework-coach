@@ -1,23 +1,67 @@
-/* styles.css — "varsity coach" look. Plain CSS, no framework, no web fonts.
-   Palette inspired by the University of Kansas: crimson, blue, and gold. */
+/* styles.css — Microsoft Fluent 2 *lookalike*, in plain CSS with design tokens.
+   Not the real Fluent component library (kept dependency-free / no build).
+   Light values live on :root; dark values override under [data-theme="dark"].
+   Every component color comes from a token, so the theme swap is complete. */
 
 :root {
-  --ku-blue: #0051ba;
-  --ku-blue-dark: #003a85;
-  --ku-crimson: #e8000d;
-  --ku-crimson-dark: #b80009;
-  --ku-gold: #ffc72c;
+  color-scheme: light;
 
-  --ink: #16223a;
-  --muted: #5c6b85;
-  --bg: #eef2f8;
-  --card: #ffffff;
-  --border: #d4ddec;
-  --radius: 14px;
+  --brand: #0f6cbd;
+  --brand-hover: #115ea3;
+  --brand-pressed: #0c3b5e;
+  --brand-fg: #0f6cbd; /* links / accents */
+  --brand-tint: #ebf3fc; /* subtle brand fill */
+  --on-brand: #ffffff; /* text on brand surfaces */
 
-  /* A condensed, bold stack to evoke jersey / varsity lettering. */
-  --display: "Arial Narrow", "Helvetica Neue Condensed", "Impact", system-ui, sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --canvas: #f5f5f5; /* page background */
+  --card: #ffffff; /* surfaces */
+  --ink: #242424; /* primary text */
+  --muted: #616161; /* secondary text */
+  --line: #d1d1d1; /* strokes */
+  --line-2: #e0e0e0;
+  --field: #ffffff; /* input background */
+
+  --danger: #b10e1c; /* error text */
+  --danger-bg: #fdf3f4; /* error fill */
+  --danger-border: #f1bcc2;
+
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+  --shadow-4: 0 2px 4px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+  --shadow-8: 0 4px 8px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+
+  --font: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand: #0f6cbd;
+  --brand-hover: #2886de;
+  --brand-pressed: #479ef5;
+  --brand-fg: #479ef5; /* brighter for contrast on dark */
+  --brand-tint: #12283a;
+  --on-brand: #ffffff;
+
+  --canvas: #141414;
+  --card: #1f1f1f;
+  --ink: #ffffff;
+  --muted: #adadad;
+  --line: #3d3d3d;
+  --line-2: #333333;
+  --field: #292929;
+
+  --danger: #ff99a4;
+  --danger-bg: #3a1c1f;
+  --danger-border: #6e2b31;
+
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+  --shadow-4: 0 2px 4px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+  --shadow-8: 0 4px 8px rgba(0, 0, 0, 0.4), 0 0 2px rgba(0, 0, 0, 0.3);
 }
 
 * {
@@ -26,80 +70,89 @@
 
 body {
   margin: 0;
-  font-family: var(--body);
+  font-family: var(--font);
   color: var(--ink);
-  line-height: 1.55;
-  /* Subtle field-stripe background behind the page. */
-  background: var(--bg);
-  background-image: linear-gradient(
-    180deg,
-    rgba(0, 81, 186, 0.06),
-    rgba(0, 81, 186, 0) 220px
-  );
+  background: var(--canvas);
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app {
+  position: relative;
   max-width: 680px;
   margin: 0 auto;
   padding: 28px 18px 70px;
 }
 
-/* --- Masthead / crest --------------------------------------------------- */
+/* --- Theme toggle ------------------------------------------------------- */
 
-.masthead {
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.crest {
+.theme-toggle {
+  position: absolute;
+  top: 22px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: var(--ku-blue);
-  color: #fff;
-  border: 4px solid var(--ku-gold);
-  box-shadow: 0 4px 12px rgba(0, 58, 133, 0.3);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: 0.06em;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+}
+
+/* --- Masthead ----------------------------------------------------------- */
+
+.masthead {
+  /* Left-aligned lockup: icon + title on one line, subtitle beneath. */
+  margin-bottom: 24px;
+  /* Keep the title clear of the top-right theme toggle. */
+  padding-right: 52px;
 }
 
 h1 {
-  margin: 4px 0 0;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 2.6rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ku-blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.masthead-icon {
+  font-size: 1.7rem;
+  line-height: 1;
 }
 
 .tagline {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--muted);
-  font-weight: 600;
 }
 
-/* --- Cards -------------------------------------------------------------- */
+/* --- Cards / surfaces --------------------------------------------------- */
 
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-l);
   padding: 20px;
-  box-shadow: 0 3px 14px rgba(22, 50, 110, 0.07);
+  box-shadow: var(--shadow-2);
   margin-bottom: 22px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* A crimson "coach's clipboard" bar across the top of each card. */
-.card {
-  border-top: 5px solid var(--ku-crimson);
-}
+/* --- Fields ------------------------------------------------------------- */
 
 .field {
   display: block;
@@ -108,30 +161,30 @@ h1 {
 
 .field > span {
   display: block;
-  font-weight: 700;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ku-blue-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
 textarea,
 select {
   width: 100%;
-  padding: 11px 12px;
+  padding: 9px 12px;
   font: inherit;
   color: var(--ink);
-  background: #fbfdff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  /* Fluent fields carry a slightly heavier bottom stroke. */
+  border-bottom-width: 2px;
+  border-radius: var(--radius-m);
   outline: none;
+  transition: border-color 0.15s ease, background-color 0.2s ease;
 }
 
 textarea:focus,
 select:focus {
-  border-color: var(--ku-blue);
-  box-shadow: 0 0 0 3px rgba(0, 81, 186, 0.15);
+  border-color: var(--brand);
 }
 
 textarea {
@@ -159,120 +212,115 @@ textarea {
 
 button {
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  transition: transform 0.05s ease, background 0.15s ease, color 0.15s ease;
-}
-
-button:active {
-  transform: translateY(1px);
+  border-radius: var(--radius-m);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .btn-primary {
-  background: var(--ku-crimson);
-  color: #fff;
-  padding: 12px 34px;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 10px 24px;
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--ku-crimson-dark);
+  background: var(--brand-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--brand-pressed);
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--muted);
-  border-color: var(--border);
-  padding: 9px 16px;
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+  padding: 8px 16px;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  color: var(--ku-blue);
-  border-color: var(--ku-blue);
+  border-color: var(--brand);
+  color: var(--brand-fg);
 }
 
 /* --- Coaching module ---------------------------------------------------- */
 
 .coaching-title {
   margin: 0 0 12px;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.7rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--ku-blue);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--ink);
 }
 
 .greeting {
   margin: 0 0 18px;
   padding: 14px 16px;
-  background: rgba(0, 81, 186, 0.06);
-  border-left: 4px solid var(--ku-gold);
-  border-radius: 8px;
-  font-weight: 500;
+  background: var(--brand-tint);
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-m);
+  color: var(--ink);
 }
 
-/* Tabs styled like file-folder / playbook tabs. */
+/* Tabs — Fluent "pivot": text tabs with a brand underline on the active one. */
 .tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 3px solid var(--ku-blue);
+  border-bottom: 1px solid var(--line-2);
 }
 
 .tab {
-  background: #eef2f8;
-  color: var(--ku-blue-dark);
-  border: 1px solid var(--border);
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
-  padding: 11px 14px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 0;
+  padding: 10px 14px;
   font-size: 0.92rem;
-  flex: 1;
-}
-
-.tab:hover:not(.is-active) {
-  background: #e3eaf6;
-}
-
-.tab.is-active {
-  background: var(--ku-blue);
-  color: #fff;
-  border-color: var(--ku-blue);
   position: relative;
 }
 
-/* Gold underline accent on the active tab. */
+.tab:hover:not(.is-active) {
+  color: var(--ink);
+}
+
+.tab.is-active {
+  color: var(--brand-fg);
+}
+
 .tab.is-active::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 3px;
-  background: var(--ku-gold);
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
 }
 
 .panels {
-  border: 1px solid var(--border);
-  border-top: none;
-  border-radius: 0 0 12px 12px;
-  background: #fff;
+  margin-top: 4px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  background: var(--card);
 }
 
 .panel {
   display: none;
-  padding: 18px 18px 20px;
+  padding: 18px;
   white-space: pre-wrap;
   min-height: 90px;
+  color: var(--ink);
 }
 
 .panel.is-active {
@@ -294,14 +342,14 @@ button:disabled {
 }
 
 .status.loading {
-  color: var(--ku-blue);
+  color: var(--brand-fg);
 }
 
 .status.error {
-  color: var(--ku-crimson-dark);
-  background: #fff2f2;
-  border: 1px solid #f3c9c9;
-  border-radius: 10px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-m);
   padding: 12px 14px;
 }
 
@@ -322,7 +370,6 @@ button:disabled {
   }
 }
 
-/* Narrow screens: stack the grade/subject row. */
 @media (max-width: 480px) {
   .row {
     flex-direction: column;
@@ -332,6 +379,6 @@ button:disabled {
     margin-bottom: 0;
   }
   h1 {
-    font-size: 2.1rem;
+    font-size: 1.6rem;
   }
 }

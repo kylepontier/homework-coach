@@ -122,3 +122,43 @@ function clearStatus() {
   statusEl.className = "status";
   statusEl.textContent = "";
 }
+
+// --- Theme toggle (Fluent light/dark) --------------------------------------
+// Purely presentational — none of the coaching logic above depends on this.
+// The pre-paint script in <head> already set data-theme; here we sync the
+// toggle, handle clicks, and keep following the OS until a manual choice.
+
+const themeToggle = document.getElementById("themeToggle");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function currentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  // Show the icon for the mode you'd switch TO.
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+  );
+}
+
+// Match the toggle to whatever the pre-paint script chose.
+applyTheme(currentTheme());
+
+themeToggle.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", next); // a manual choice, remembered
+  applyTheme(next);
+});
+
+// Follow OS theme changes live — but only until the user picks a theme manually.
+prefersDark.addEventListener("change", (event) => {
+  if (!localStorage.getItem("theme")) {
+    applyTheme(event.matches ? "dark" : "light");
+  }
+});
